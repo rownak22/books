@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 eBookHub - Developed by ASM Rownak</title>
+    <style>
+        /* CSS Reset and Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', 'Hind Siliguri', sans-serif;
+        }
+
+        :root {
+            --primary: #4a6bff;
+            --primary-dark: #3a5be0;
+            --secondary: #ff6b8b;
+            --accent: #00d4aa;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a2530 100%);
+            color: var(--light);
+        }
+
+        /* Header with Developer Credit */
+        .developer-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .developer-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .developer-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .dark-mode .navbar {
+            background: #34495e;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            background: var(--light);
+            color: var(--dark);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode .nav-btn {
+            background: #2c3e50;
+            color: var(--light);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* Screens Container */
+        .screens-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Individual Screens */
+        .screen {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            min-height: 500px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .dark-mode .screen {
+            background: #2c3e50;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .dark-mode .screen-header {
+            border-bottom-color: #34495e;
+        }
+
+        .screen-title {
+            font-size: 2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .screen-title i {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Home Screen */
+        .hero-section {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, rgba(74,107,255,0.1) 0%, rgba(0,212,170,0.1) 100%);
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .book-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode .book-card {
+            background: #34495e;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .book-cover {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .dark-mode .book-title {
+            color: var(--light);
+        }
+
+        .book-author {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Library Screen */
+        .library-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Reader Screen */
+        .reader-container {
+            display: flex;
+            gap: 30px;
+            min-height: 600px;
+        }
+
+        .reader-controls {
+            width: 300px;
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+        }
+
+        .dark-mode .reader-controls {
+            background: #34495e;
+        }
+
+        .reader-content {
+            flex: 1;
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 40px;
+            font-size: 18px;
+            line-height: 1.8;
+            overflow-y: auto;
+        }
+
+        .dark-mode .reader-content {
+            background: #34495e;
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+        }
+
+        .dark-mode .range-slider {
+            background: #4a5568;
+        }
+
+        /* Search Screen */
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px 25px;
+            border: 2px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .search-box input {
+            background: #34495e;
+            border-color: #4a5568;
+            color: var(--light);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Categories Screen */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, var(--accent) 0%, #00b894 100%);
+            color: white;
+            padding: 40px 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Profile Screen */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .dark-mode .profile-header {
+            border-bottom-color: #34495e;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Download Screen */
+        .downloads-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .download-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .dark-mode .download-item {
+            background: #34495e;
+        }
+
+        .download-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Settings Screen */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .setting-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .dark-mode .setting-card {
+            background: #34495e;
+        }
+
+        .setting-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .setting-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Help Screen */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--light);
+            margin-bottom: 15px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .dark-mode .faq-item {
+            background: #34495e;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 25px 20px;
+            max-height: 500px;
+        }
+
+        /* About Screen */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .developer-info {
+            background: linear-gradient(135deg, rgba(74,107,255,0.1) 0%, rgba(255,107,139,0.1) 100%);
+            padding: 40px;
+            border-radius: var(--radius);
+            margin: 40px 0;
+        }
+
+        /* Stats Screen */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .chart-card {
+            background: #34495e;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-buttons {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                font-size: 0.9rem;
+                padding: 10px 15px;
+            }
+            
+            .reader-container {
+                flex-direction: column;
+            }
+            
+            .reader-controls {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .screen-title {
+                font-size: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .theme-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .screen {
+                padding: 20px 15px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+        }
+
+        /* Utility Classes */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .dark-mode .progress-bar {
+            background: #4a5568;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ddd;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .dark-mode .footer {
+            background: #1a2530;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .developer-signature {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Developer Header -->
+    <header class="developer-header">
+        <div class="developer-badge">
+            <h1><i class="fas fa-code"></i> Developed by ASM Rownak</h1>
+            <p>Complete eBook Platform with Multiple Screens</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>eBookHub</span>
+            </div>
+            
+            <div class="nav-buttons" id="navButtons">
+                <!-- Buttons will be generated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Screens Container -->
+    <div class="screens-container" id="screensContainer">
+        <!-- Screens will be loaded here by JavaScript -->
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-book-open"></i> eBookHub</h3>
+                <p>Your digital library with thousands of books at your fingertips.</p>
+                <div class="developer-signature">
+                    <i class="fas fa-laptop-code"></i> Developed by ASM Rownak
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> Quick Links</h3>
+                <div class="footer-links" id="footerLinks">
+                    <!-- Links will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-headset"></i> Support</h3>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Documentation</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contact Us</a>
+                    <a href="#"><i class="fas fa-bug"></i> Report Bug</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 eBookHub. All rights reserved. | Developed with <i class="fas fa-heart" style="color:#ff6b8b"></i> by ASM Rownak</p>
+        </div>
+    </footer>
+
+    <script>
+        // App Data and Configuration
+        const appConfig = {
+            developer: "ASM Rownak",
+            appName: "eBookHub",
+            version: "1.0.0",
+            screens: [
+                {
+                    id: "home",
+                    title: "Home",
+                    icon: "fas fa-home",
+                    description: "Welcome to eBookHub - Your Digital Library"
+                },
+                {
+                    id: "library",
+                    title: "My Library",
+                    icon: "fas fa-book",
+                    description: "Access your personal book collection"
+                },
+                {
+                    id: "reader",
+                    title: "eBook Reader",
+                    icon: "fas fa-book-open",
+                    description: "Read books with customizable settings"
+                },
+                {
+                    id: "search",
+                    title: "Search Books",
+                    icon: "fas fa-search",
+                    description: "Find books by title, author or category"
+                },
+                {
+                    id: "categories",
+                    title: "Categories",
+                    icon: "fas fa-tags",
+                    description: "Browse books by categories"
+                },
+                {
+                    id: "profile",
+                    title: "My Profile",
+                    icon: "fas fa-user",
+                    description: "Manage your account and settings"
+                },
+                {
+                    id: "downloads",
+                    title: "Downloads",
+                    icon: "fas fa-download",
+                    description: "View your downloaded books"
+                },
+                {
+                    id: "settings",
+                    title: "Settings",
+                    icon: "fas fa-cog",
+                    description: "Customize your reading experience"
+                },
+                {
+                    id: "help",
+                    title: "Help & Support",
+                    icon: "fas fa-question-circle",
+                    description: "Get help and support"
+                },
+                {
+                    id: "about",
+                    title: "About",
+                    icon: "fas fa-info-circle",
+                    description: "About eBookHub and Developer"
+                },
+                {
+                    id: "stats",
+                    title: "Statistics",
+                    icon: "fas fa-chart-bar",
+                    description: "View your reading statistics"
+                },
+                {
+                    id: "bookmarks",
+                    title: "Bookmarks",
+                    icon: "fas fa-bookmark",
+                    description: "Manage your bookmarks"
+                }
+            ],
+            books: [
+                {
+                    id: 1,
+                    title: "The Great Adventure",
+                    author: "John Smith",
+                    category: "Adventure",
+                    pages: 320,
+                    rating: 4.5,
+                    color: "#4a6bff"
+                },
+                {
+                    id: 2,
+                    title: "Science Fundamentals",
+                    author: "Dr. Emily White",
+                    category: "Science",
+                    pages: 450,
+                    rating: 4.8,
+                    color: "#00d4aa"
+                },
+                {
+                    id: 3,
+                    title: "Mystery of the Old House",
+                    author: "Sarah Johnson",
+                    category: "Mystery",
+                    pages: 280,
+                    rating: 4.3,
+                    color: "#ff6b8b"
+                },
+                {
+                    id: 4,
+                    title: "History of Civilization",
+                    author: "Prof. Robert Brown",
+                    category: "History",
+                    pages: 600,
+                    rating: 4.7,
+                    color: "#ffb74d"
+                },
+                {
+                    id: 5,
+                    title: "Love in Paris",
+                    author: "Claire Dubois",
+                    category: "Romance",
+                    pages: 350,
+                    rating: 4.2,
+                    color: "#9575cd"
+                },
+                {
+                    id: 6,
+                    title: "Programming Guide",
+                    author: "Alex Developer",
+                    category: "Technology",
+                    pages: 500,
+                    rating: 4.9,
+                    color: "#4db6ac"
+                }
+            ],
+            categories: [
+                { name: "Fiction", count: 1250, icon: "fas fa-pen-nib", color: "#4a6bff" },
+                { name: "Science", count: 850, icon: "fas fa-flask", color: "#00d4aa" },
+                { name: "History", count: 720, icon: "fas fa-landmark", color: "#ffb74d" },
+                { name: "Biography", count: 450, icon: "fas fa-user-tie", color: "#9575cd" },
+                { name: "Romance", count: 980, icon: "fas fa-heart", color: "#ff6b8b" },
+                { name: "Mystery", count: 640, icon: "fas fa-search", color: "#4db6ac" },
+                { name: "Technology", count: 520, icon: "fas fa-laptop-code", color: "#7986cb" },
+                { name: "Self-Help", count: 380, icon: "fas fa-hands-helping", color: "#a1887f" }
+            ]
+        };
+
+        // Initialize App
+        class eBookApp {
+            constructor() {
+                this.currentScreen = 'home';
+                this.darkMode = false;
+                this.initializeApp();
+            }
+
+            initializeApp() {
+                this.renderNavigation();
+                this.renderScreens();
+                this.setupEventListeners();
+                this.showScreen('home');
+            }
+
+            renderNavigation() {
+                const navButtons = document.getElementById('navButtons');
+                const footerLinks = document.getElementById('footerLinks');
+                
+                appConfig.screens.forEach(screen => {
+                    // Navigation Buttons
+                    const button = document.createElement('button');
+                    button.className = 'nav-btn';
+                    button.id = `btn-${screen.id}`;
+                    button.innerHTML = `
+                        <i class="${screen.icon}"></i>
+                        <span>${screen.title}</span>
+                    `;
+                    button.onclick = () => this.showScreen(screen.id);
+                    navButtons.appendChild(button);
+
+                    // Footer Links
+                    const link = document.createElement('a');
+                    link.href = `#${screen.id}`;
+                    link.innerHTML = `<i class="${screen.icon}"></i> ${screen.title}`;
+                    link.onclick = (e) => {
+                        e.preventDefault();
+                        this.showScreen(screen.id);
+                    };
+                    footerLinks.appendChild(link);
+                });
+            }
+
+            renderScreens() {
+                const container = document.getElementById('screensContainer');
+                
+                appConfig.screens.forEach(screen => {
+                    const screenDiv = document.createElement('div');
+                    screenDiv.className = 'screen';
+                    screenDiv.id = `screen-${screen.id}`;
+                    screenDiv.innerHTML = this.getScreenContent(screen.id);
+                    container.appendChild(screenDiv);
+                });
+            }
+
+            getScreenContent(screenId) {
+                const screen = appConfig.screens.find(s => s.id === screenId);
+                if (!screen) return '';
+
+                switch(screenId) {
+                    case 'home':
+                        return this.getHomeScreen();
+                    case 'library':
+                        return this.getLibraryScreen();
+                    case 'reader':
+                        return this.getReaderScreen();
+                    case 'search':
+                        return this.getSearchScreen();
+                    case 'categories':
+                        return this.getCategoriesScreen();
+                    case 'profile':
+                        return this.getProfileScreen();
+                    case 'downloads':
+                        return this.getDownloadsScreen();
+                    case 'settings':
+                        return this.getSettingsScreen();
+                    case 'help':
+                        return this.getHelpScreen();
+                    case 'about':
+                        return this.getAboutScreen();
+                    case 'stats':
+                        return this.getStatsScreen();
+                    case 'bookmarks':
+                        return this.getBookmarksScreen();
+                    default:
+                        return `<h2>${screen.title}</h2><p>${screen.description}</p>`;
+                }
+            }
+
+            getHomeScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-home"></i>
+                            <div>
+                                <h2>Welcome to eBookHub</h2>
+                                <p>Your digital library with thousands of books</p>
+                            </div>
+                        </div>
+                        <div class="developer-badge">
+                            <i class="fas fa-code"></i> Developed by ASM Rownak
+                        </div>
+                    </div>
+
+                    <div class="hero-section">
+                        <h1 class="hero-title">Discover Your Next Favorite Book</h1>
+                        <p class="hero-subtitle">Browse our collection of ${appConfig.books.length * 1000}+ books across ${appConfig.categories.length} categories</p>
+                        
+                        <div style="margin-top: 30px;">
+                            <button class="btn btn-primary" onclick="app.showScreen('search')">
+                                <i class="fas fa-search"></i> Search Books
+                            </button>
+                            <button class="btn btn-accent" onclick="app.showScreen('categories')">
+                                <i class="fas fa-tags"></i> Browse Categories
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h3 style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                            <i class="fas fa-star"></i> Featured Books
+                        </h3>
+                        <div class="books-grid">
+                            ${appConfig.books.map(book => `
+                                <div class="book-card" onclick="app.showBookDetail(${book.id})">
+                                    <div class="book-cover" style="background: ${book.color}">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <div class="book-info">
+                                        <h4 class="book-title">${book.title}</h4>
+                                        <p class="book-author">by ${book.author}</p>
+                                        <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                                            <span><i class="fas fa-tag"></i> ${book.category}</span>
+                                            <span><i class="fas fa-star" style="color: #ffb74d"></i> ${book.rating}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 50px; text-align: center;">
+                        <h3>Start Your Reading Journey Today!</h3>
+                        <p style="margin: 20px 0; color: var(--gray);">Join thousands of readers who are already enjoying our platform</p>
+                        <button class="btn btn-primary" onclick="app.showScreen('library')">
+                            <i class="fas fa-book-reader"></i> Go to My Library
+                        </button>
+                    </div>
+                `;
+            }
+
+            getLibraryScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-book"></i>
+                            <div>
+                                <h2>My Library</h2>
+                                <p>Manage your personal book collection</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showScreen('search')">
+                            <i class="fas fa-plus"></i> Add Books
+                        </button>
+                    </div>
+
+                    <div class="library-stats">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #4a6bff 0%, #3a5be0 100%)">
+                            <i class="fas fa-book-open"></i>
+                            <h3>42</h3>
+                            <p>Total Books</p>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%)">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>18</h3>
+                            <p>Books Read</p>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #ff6b8b 0%, #ff4757 100%)">
+                            <i class="fas fa-clock"></i>
+                            <h3>156</h3>
+                            <p>Reading Hours</p>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #ffb74d 0%, #ffa726 100%)">
+                            <i class="fas fa-bookmark"></i>
+                            <h3>24</h3>
+                            <p>Bookmarks</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h3 style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                            <i class="fas fa-history"></i> Recently Added
+                        </h3>
+                        <div class="books-grid">
+                            ${appConfig.books.slice(0, 4).map(book => `
+                                <div class="book-card" onclick="app.showBookDetail(${book.id})">
+                                    <div class="book-cover" style="background: ${book.color}">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <div class="book-info">
+                                        <h4 class="book-title">${book.title}</h4>
+                                        <p class="book-author">by ${book.author}</p>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: ${Math.random() * 100}%"></div>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                                            <button class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">
+                                                <i class="fas fa-play"></i> Read
+                                            </button>
+                                            <button class="btn btn-secondary" style="padding: 5px 15px; font-size: 0.9rem;">
+                                                <i class="fas fa-bookmark"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            getReaderScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-book-open"></i>
+                            <div>
+                                <h2>eBook Reader</h2>
+                                <p>Read your books with comfort</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-accent" onclick="app.showScreen('library')">
+                            <i class="fas fa-book"></i> Choose Book
+                        </button>
+                    </div>
+
+                    <div class="reader-container">
+                        <div class="reader-controls">
+                            <h3 style="margin-bottom: 25px; color: var(--primary);">
+                                <i class="fas fa-sliders-h"></i> Reading Settings
+                            </h3>
+                            
+                            <div class="control-group">
+                                <label><i class="fas fa-text-height"></i> Font Size</label>
+                                <input type="range" class="range-slider" id="fontSize" min="14" max="24" value="18">
+                                <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                                    <span>Small</span>
+                                    <span id="fontSizeValue">18px</span>
+                                    <span>Large</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-palette"></i> Theme</label>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;">
+                                    <button class="btn" style="background: #f8f9fa;" onclick="app.changeReaderTheme('light')">
+                                        Light
+                                    </button>
+                                    <button class="btn" style="background: #1a1a1a; color: white;" onclick="app.changeReaderTheme('dark')">
+                                        Dark
+                                    </button>
+                                    <button class="btn" style="background: #f5e9d9;" onclick="app.changeReaderTheme('sepia')">
+                                        Sepia
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-font"></i> Font Family</label>
+                                <select style="width: 100%; padding: 10px; border-radius: var(--radius); border: 2px solid #ddd; margin-top: 10px;">
+                                    <option>Arial</option>
+                                    <option>Georgia</option>
+                                    <option>Times New Roman</option>
+                                    <option>Courier New</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-columns"></i> Layout</label>
+                                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                                    <button class="btn">
+                                        <i class="fas fa-align-left"></i> Single
+                                    </button>
+                                    <button class="btn">
+                                        <i class="fas fa-columns"></i> Two Page
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 30px;">
+                                <i class="fas fa-save"></i> Save Settings
+                            </button>
+                        </div>
+
+                        <div class="reader-content" id="readerContent">
+                            <h2 style="margin-bottom: 30px; color: var(--primary);">Chapter 1: The Beginning</h2>
+                            <p style="margin-bottom: 20px;">
+                                It was a dark and stormy night. The rain poured heavily against the window pane, 
+                                creating a rhythmic pattern that both comforted and unnerved. In the dimly lit room, 
+                                only the gentle glow of a reading lamp illuminated the pages of an old, leather-bound book.
+                            </p>
+                            <p style="margin-bottom: 20px;">
+                                The story began with a journey—a quest for knowledge that would take the protagonist 
+                                across continents and through time itself. Each page turned revealed new mysteries, 
+                                new challenges, and new characters whose fates were intertwined in ways yet to be discovered.
+                            </p>
+                            <p style="margin-bottom: 20px;">
+                                As the wind howled outside, the reader found themselves completely absorbed in the narrative, 
+                                forgetting the world around them. This was the magic of books—their ability to transport 
+                                us to different worlds, different times, and different lives.
+                            </p>
+                            <p style="margin-bottom: 20px;">
+                                The protagonist stood at the edge of the ancient forest, looking into the darkness that 
+                                seemed to stretch on forever. With nothing but a small pack and a determined heart, 
+                                they took the first step into the unknown, beginning an adventure that would change everything.
+                            </p>
+
+                            <div style="display: flex; justify-content: space-between; margin-top: 50px; padding-top: 20px; border-top: 2px solid #ddd;">
+                                <button class="btn">
+                                    <i class="fas fa-arrow-left"></i> Previous Page
+                                </button>
+                                <span>Page 1 of 256</span>
+                                <button class="btn btn-primary">
+                                    Next Page <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getSearchScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-search"></i>
+                            <div>
+                                <h2>Search Books</h2>
+                                <p>Find your next favorite read</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-accent" onclick="app.showScreen('categories')">
+                            <i class="fas fa-tags"></i> Browse by Category
+                        </button>
+                    </div>
+
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search by title, author, or keyword...">
+                            <button class="search-btn" onclick="app.performSearch()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="margin-bottom: 15px;">Quick Filters</h3>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                ${appConfig.categories.slice(0, 6).map(cat => `
+                                    <button class="btn" style="background: ${cat.color}; color: white;" 
+                                            onclick="app.filterByCategory('${cat.name}')">
+                                        <i class="${cat.icon}"></i> ${cat.name}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                                <span>Search Results (${appConfig.books.length} books found)</span>
+                                <select style="padding: 8px 15px; border-radius: var(--radius); border: 2px solid #ddd;">
+                                    <option>Sort by: Relevance</option>
+                                    <option>Sort by: Title</option>
+                                    <option>Sort by: Author</option>
+                                    <option>Sort by: Rating</option>
+                                </select>
+                            </h3>
+                            
+                            <div class="books-grid">
+                                ${appConfig.books.map(book => `
+                                    <div class="book-card" onclick="app.showBookDetail(${book.id})">
+                                        <div class="book-cover" style="background: ${book.color}">
+                                            <i class="fas fa-book"></i>
+                                        </div>
+                                        <div class="book-info">
+                                            <h4 class="book-title">${book.title}</h4>
+                                            <p class="book-author">by ${book.author}</p>
+                                            <div style="margin: 15px 0;">
+                                                <span class="badge" style="background: ${book.color}; color: white; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem;">
+                                                    ${book.category}
+                                                </span>
+                                                <span style="float: right;">
+                                                    <i class="fas fa-star" style="color: #ffb74d"></i> ${book.rating}
+                                                </span>
+                                            </div>
+                                            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                                                <button class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">
+                                                    <i class="fas fa-eye"></i> Preview
+                                                </button>
+                                                <button class="btn btn-accent" style="padding: 5px 15px; font-size: 0.9rem;">
+                                                    <i class="fas fa-download"></i> Download
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getCategoriesScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-tags"></i>
+                            <div>
+                                <h2>Book Categories</h2>
+                                <p>Browse books by categories</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showScreen('search')">
+                            <i class="fas fa-search"></i> Advanced Search
+                        </button>
+                    </div>
+
+                    <div class="categories-grid">
+                        ${appConfig.categories.map(cat => `
+                            <div class="category-card" onclick="app.filterByCategory('${cat.name}')">
+                                <i class="${cat.icon}"></i>
+                                <h3>${cat.name}</h3>
+                                <p>${cat.count.toLocaleString()} Books</p>
+                                <button class="btn" style="background: white; color: ${cat.color}; margin-top: 20px;">
+                                    Browse <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="margin-top: 50px; padding: 30px; background: rgba(74,107,255,0.1); border-radius: var(--radius);">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">
+                            <i class="fas fa-lightbulb"></i> Reading Suggestions
+                        </h3>
+                        <p>Based on your reading history, we recommend exploring the <strong>Technology</strong> and <strong>Science Fiction</strong> categories.</p>
+                        <button class="btn btn-primary" style="margin-top: 20px;">
+                            <i class="fas fa-magic"></i> Get Personalized Recommendations
+                        </button>
+                    </div>
+                `;
+            }
+
+            getProfileScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <h2>My Profile</h2>
+                                <p>Manage your account and preferences</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showScreen('settings')">
+                            <i class="fas fa-cog"></i> Settings
+                        </button>
+                    </div>
+
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2>ASM Rownak</h2>
+                            <p style="color: var(--gray); margin-bottom: 10px;">
+                                <i class="fas fa-envelope"></i> rownak@example.com
+                            </p>
+                            <p style="color: var(--gray);">
+                                <i class="fas fa-calendar-alt"></i> Member since: January 2024
+                            </p>
+                            <button class="btn btn-primary" style="margin-top: 20px;">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h3 style="margin-bottom: 25px;">
+                            <i class="fas fa-chart-line"></i> Reading Statistics
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                            <div style="background: var(--light); padding: 20px; border-radius: var(--radius);">
+                                <h4 style="color: var(--primary);">Reading Streak</h4>
+                                <h2 style="margin: 10px 0;">14 days</h2>
+                                <p>Keep going! You're on fire!</p>
+                            </div>
+                            <div style="background: var(--light); padding: 20px; border-radius: var(--radius);">
+                                <h4 style="color: var(--primary);">Weekly Goal</h4>
+                                <h2 style="margin: 10px 0;">5/7 days</h2>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 71%"></div>
+                                </div>
+                            </div>
+                            <div style="background: var(--light); padding: 20px; border-radius: var(--radius);">
+                                <h4 style="color: var(--primary);">Monthly Pages</h4>
+                                <h2 style="margin: 10px 0;">1,250</h2>
+                                <p>Target: 2,000 pages</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h3 style="margin-bottom: 20px;">
+                            <i class="fas fa-trophy"></i> Achievements
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                            ${['Bookworm', 'Speed Reader', 'Night Owl', 'Weekend Warrior', 'Genre Explorer', 'Review Master'].map(ach => `
+                                <div style="text-align: center; padding: 20px; background: var(--light); border-radius: var(--radius);">
+                                    <i class="fas fa-trophy" style="font-size: 2rem; color: #ffb74d; margin-bottom: 10px;"></i>
+                                    <h4>${ach}</h4>
+                                    <p style="font-size: 0.9rem; color: var(--gray);">Unlocked</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            getDownloadsScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-download"></i>
+                            <div>
+                                <h2>My Downloads</h2>
+                                <p>Access your downloaded books</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showScreen('search')">
+                            <i class="fas fa-plus"></i> Download More
+                        </button>
+                    </div>
+
+                    <div class="downloads-list">
+                        ${appConfig.books.map(book => `
+                            <div class="download-item">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <div style="width: 50px; height: 50px; background: ${book.color}; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <div>
+                                        <h4>${book.title}</h4>
+                                        <p style="color: var(--gray); font-size: 0.9rem;">${book.author} • ${book.category}</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-primary" style="padding: 8px 15px;">
+                                        <i class="fas fa-play"></i> Read
+                                    </button>
+                                    <button class="btn" style="padding: 8px 15px;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(0,212,170,0.1); border-radius: var(--radius);">
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">
+                            <i class="fas fa-info-circle"></i> Storage Information
+                        </h4>
+                        <p>You have used <strong>2.4 GB</strong> of your <strong>5 GB</strong> download storage.</p>
+                        <div class="progress-bar" style="margin: 15px 0;">
+                            <div class="progress-fill" style="width: 48%"></div>
+                        </div>
+                        <button class="btn btn-accent">
+                            <i class="fas fa-sync-alt"></i> Clear Cache
+                        </button>
+                    </div>
+                `;
+            }
+
+            getSettingsScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-cog"></i>
+                            <div>
+                                <h2>Settings</h2>
+                                <p>Customize your reading experience</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.saveSettings()">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3><i class="fas fa-bell"></i> Notifications</h3>
+                            <div style="margin-top: 20px;">
+                                <label style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                    <span>Reading Reminders</span>
+                                    <input type="checkbox" checked>
+                                </label>
+                                <label style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                    <span>New Book Alerts</span>
+                                    <input type="checkbox" checked>
+                                </label>
+                                <label style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                    <span>Weekly Reports</span>
+                                    <input type="checkbox">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3><i class="fas fa-eye"></i> Reading Preferences</h3>
+                            <div style="margin-top: 20px;">
+                                <label style="display: block; margin-bottom: 15px;">
+                                    Default Reading Mode
+                                    <select style="width: 100%; padding: 10px; border-radius: var(--radius); border: 2px solid #ddd; margin-top: 5px;">
+                                        <option>Day Mode</option>
+                                        <option>Night Mode</option>
+                                        <option>Auto (Based on time)</option>
+                                    </select>
+                                </label>
+                                <label style="display: block; margin-bottom: 15px;">
+                                    Auto-scroll Speed
+                                    <input type="range" style="width: 100%; margin-top: 5px;">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3><i class="fas fa-download"></i> Download Settings</h3>
+                            <div style="margin-top: 20px;">
+                                <label style="display: block; margin-bottom: 15px;">
+                                    Download Quality
+                                    <select style="width: 100%; padding: 10px; border-radius: var(--radius); border: 2px solid #ddd; margin-top: 5px;">
+                                        <option>Standard (PDF)</option>
+                                        <option>High Quality (EPUB)</option>
+                                        <option>Audio Book</option>
+                                    </select>
+                                </label>
+                                <label style="display: block; margin-bottom: 15px;">
+                                    Auto-download on WiFi
+                                    <input type="checkbox" style="float: right;" checked>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3><i class="fas fa-shield-alt"></i> Privacy & Security</h3>
+                            <div style="margin-top: 20px;">
+                                <button class="btn" style="width: 100%; text-align: left; margin-bottom: 10px;">
+                                    <i class="fas fa-lock"></i> Change Password
+                                </button>
+                                <button class="btn" style="width: 100%; text-align: left; margin-bottom: 10px;">
+                                    <i class="fas fa-user-secret"></i> Privacy Settings
+                                </button>
+                                <button class="btn" style="width: 100%; text-align: left;">
+                                    <i class="fas fa-file-alt"></i> Data & Storage
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px; padding: 25px; background: rgba(255,107,139,0.1); border-radius: var(--radius);">
+                        <h3 style="color: var(--secondary); margin-bottom: 15px;">
+                            <i class="fas fa-exclamation-triangle"></i> Account Actions
+                        </h3>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button class="btn" style="background: white; color: var(--secondary);">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                            <button class="btn" style="background: white; color: #ff4757;">
+                                <i class="fas fa-trash"></i> Delete Account
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-file-export"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getHelpScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-question-circle"></i>
+                            <div>
+                                <h2>Help & Support</h2>
+                                <p>Get help with eBookHub</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showScreen('about')">
+                            <i class="fas fa-info-circle"></i> About
+                        </button>
+                    </div>
+
+                    <div class="faq-section">
+                        <h3 style="margin-bottom: 25px; color: var(--primary);">
+                            <i class="fas fa-question-circle"></i> Frequently Asked Questions
+                        </h3>
+                        
+                        ${[
+                            {
+                                q: "How do I download books?",
+                                a: "Go to any book details page and click the download button. You can find downloaded books in the Downloads section."
+                            },
+                            {
+                                q: "Can I read books offline?",
+                                a: "Yes! Download any book and you can read it offline without an internet connection."
+                            },
+                            {
+                                q: "How do I change the reading theme?",
+                                a: "Go to Settings > Reading Preferences to change themes, font sizes, and other reading options."
+                            },
+                            {
+                                q: "Is there a mobile app available?",
+                                a: "Yes! eBookHub is available on both iOS and Android. Download from respective app stores."
+                            },
+                            {
+                                q: "How do I contact support?",
+                                a: "Use the contact form below or email us at support@ebookhub.com"
+                            }
+                        ].map((faq, index) => `
+                            <div class="faq-item" onclick="this.classList.toggle('active')">
+                                <div class="faq-question">
+                                    ${faq.q}
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    ${faq.a}
+                                </div>
+                            </div>
+                        `).join('')}
+
+                        <div style="margin-top: 40px; padding: 30px; background: var(--light); border-radius: var(--radius);">
+                            <h3 style="margin-bottom: 20px; color: var(--primary);">
+                                <i class="fas fa-headset"></i> Contact Support
+                            </h3>
+                            <div style="display: grid; gap: 15px;">
+                                <input type="text" placeholder="Your Name" style="padding: 12px; border-radius: var(--radius); border: 2px solid #ddd;">
+                                <input type="email" placeholder="Your Email" style="padding: 12px; border-radius: var(--radius); border: 2px solid #ddd;">
+                                <textarea placeholder="Your Message" rows="4" style="padding: 12px; border-radius: var(--radius); border: 2px solid #ddd;"></textarea>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getAboutScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <h2>About eBookHub</h2>
+                                <p>Learn about our platform</p>
+                            </div>
+                        </div>
+                        <div class="developer-badge">
+                            <i class="fas fa-code"></i> Developed by ASM Rownak
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <div class="developer-info">
+                            <div style="width: 150px; height: 150px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); 
+                                     border-radius: 50%; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h2 style="color: var(--primary); margin-bottom: 10px;">ASM Rownak</h2>
+                            <p style="color: var(--gray); margin-bottom: 20px;">Full Stack Developer & Designer</p>
+                            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+                                <button class="btn">
+                                    <i class="fas fa-globe"></i> Portfolio
+                                </button>
+                                <button class="btn">
+                                    <i class="fab fa-github"></i> GitHub
+                                </button>
+                                <button class="btn">
+                                    <i class="fab fa-linkedin"></i> LinkedIn
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 40px; text-align: left;">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;">
+                                <i class="fas fa-book-open"></i> About This Project
+                            </h3>
+                            <p style="margin-bottom: 20px; line-height: 1.8;">
+                                eBookHub is a complete digital library platform developed by <strong>ASM Rownak</strong>. 
+                                This project showcases modern web development techniques with a focus on user experience 
+                                and responsive design.
+                            </p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                                <div style="text-align: center; padding: 20px; background: var(--light); border-radius: var(--radius);">
+                                    <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;"></i>
+                                    <h4>Fully Responsive</h4>
+                                    <p>Works perfectly on all devices</p>
+                                </div>
+                                <div style="text-align: center; padding: 20px; background: var(--light); border-radius: var(--radius);">
+                                    <i class="fas fa-palette" style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;"></i>
+                                    <h4>Modern Design</h4>
+                                    <p>Clean and intuitive interface</p>
+                                </div>
+                                <div style="text-align: center; padding: 20px; background: var(--light); border-radius: var(--radius);">
+                                    <i class="fas fa-bolt" style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;"></i>
+                                    <h4>Fast Performance</h4>
+                                    <p>Optimized for speed</p>
+                                </div>
+                            </div>
+
+                            <h3 style="color: var(--primary); margin: 40px 0 20px;">
+                                <i class="fas fa-code"></i> Technologies Used
+                            </h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                ${['HTML5', 'CSS3', 'JavaScript', 'Font Awesome', 'Google Fonts', 'Responsive Design'].map(tech => `
+                                    <span style="background: var(--primary); color: white; padding: 8px 15px; border-radius: 20px;">
+                                        ${tech}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <div style="margin-top: 40px; padding: 25px; background: rgba(74,107,255,0.1); border-radius: var(--radius);">
+                                <h3 style="color: var(--primary); margin-bottom: 15px;">
+                                    <i class="fas fa-heart"></i> Special Thanks
+                                </h3>
+                                <p>
+                                    Thank you for using eBookHub! This project was developed with passion and dedication. 
+                                    Your feedback and support are greatly appreciated.
+                                </p>
+                                <button class="btn btn-primary" style="margin-top: 20px;">
+                                    <i class="fas fa-star"></i> Rate This Project
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getStatsScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>
+                                <h2>Reading Statistics</h2>
+                                <p>Track your reading progress</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                    </div>
+
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h3 style="margin-bottom: 20px; color: var(--primary);">
+                                <i class="fas fa-chart-line"></i> Reading Trend
+                            </h3>
+                            <div style="height: 200px; background: linear-gradient(180deg, rgba(74,107,255,0.1) 0%, transparent 100%); 
+                                     border-radius: var(--radius); position: relative; padding: 20px;">
+                                ${[60, 45, 75, 80, 65, 90, 85].map((height, i) => `
+                                    <div style="position: absolute; bottom: 20px; left: ${20 + i * 40}px; width: 30px; 
+                                                background: var(--primary); border-radius: 5px 5px 0 0; 
+                                                height: ${height}%;"></div>
+                                `).join('')}
+                                <div style="position: absolute; bottom: 0; left: 20px; right: 20px; height: 1px; background: #ddd;"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 10px; padding: 0 20px;">
+                                ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => `
+                                    <span style="color: var(--gray);">${day}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3 style="margin-bottom: 20px; color: var(--primary);">
+                                <i class="fas fa-book"></i> Books by Category
+                            </h3>
+                            <div style="display: flex; align-items: flex-end; height: 200px; gap: 15px; padding: 20px;">
+                                ${[
+                                    {cat: 'Fiction', height: 80, color: '#4a6bff'},
+                                    {cat: 'Science', height: 60, color: '#00d4aa'},
+                                    {cat: 'History', height: 45, color: '#ffb74d'},
+                                    {cat: 'Tech', height: 70, color: '#9575cd'},
+                                    {cat: 'Others', height: 35, color: '#ff6b8b'}
+                                ].map(item => `
+                                    <div style="text-align: center;">
+                                        <div style="width: 40px; background: ${item.color}; border-radius: 5px 5px 0 0; 
+                                                 height: ${item.height}%; margin-bottom: 10px;"></div>
+                                        <span style="color: var(--gray); font-size: 0.9rem;">${item.cat}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3 style="margin-bottom: 20px; color: var(--primary);">
+                                <i class="fas fa-clock"></i> Reading Time Distribution
+                            </h3>
+                            <div style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 150px; height: 150px; border-radius: 50%; 
+                                            background: conic-gradient(#4a6bff 0% 40%, #00d4aa 40% 70%, #ffb74d 70% 85%, #ff6b8b 85% 100%); 
+                                            position: relative; display: flex; align-items: center; justify-content: center;">
+                                    <div style="width: 80px; height: 80px; background: white; border-radius: 50%;"></div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                                ${['Morning', 'Afternoon', 'Evening', 'Night'].map((time, i) => `
+                                    <div style="text-align: center;">
+                                        <div style="width: 15px; height: 15px; background: ${['#4a6bff', '#00d4aa', '#ffb74d', '#ff6b8b'][i]}; 
+                                                 border-radius: 3px; margin: 0 auto 5px;"></div>
+                                        <span style="font-size: 0.9rem;">${time}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3 style="margin-bottom: 20px; color: var(--primary);">
+                                <i class="fas fa-trophy"></i> Milestones Achieved
+                            </h3>
+                            <div style="height: 200px; padding: 20px;">
+                                ${[
+                                    {goal: '100 Books', progress: 85},
+                                    {goal: '500 Hours', progress: 60},
+                                    {goal: '10 Genres', progress: 90},
+                                    {goal: '50 Reviews', progress: 30}
+                                ].map(item => `
+                                    <div style="margin-bottom: 15px;">
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                            <span>${item.goal}</span>
+                                            <span>${item.progress}%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: ${item.progress}%"></div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px; padding: 25px; background: var(--light); border-radius: var(--radius);">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;">
+                            <i class="fas fa-chart-pie"></i> Summary
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+                            <div style="text-align: center;">
+                                <h2 style="color: var(--primary);">42</h2>
+                                <p>Books Read</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <h2 style="color: var(--primary);">156</h2>
+                                <p>Reading Hours</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <h2 style="color: var(--primary);">8</h2>
+                                <p>Genres Explored</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <h2 style="color: var(--primary);">14</h2>
+                                <p>Current Streak</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getBookmarksScreen() {
+                return `
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <i class="fas fa-bookmark"></i>
+                            <div>
+                                <h2>My Bookmarks</h2>
+                                <p>Quick access to your saved pages</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showScreen('reader')">
+                            <i class="fas fa-book-open"></i> Continue Reading
+                        </button>
+                    </div>
+
+                    <div class="downloads-list">
+                        ${appConfig.books.map((book, index) => `
+                            <div class="download-item">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <div style="width: 50px; height: 50px; background: ${book.color}; border-radius: 8px; 
+                                             display: flex; align-items: center; justify-content: center; color: white;">
+                                        <i class="fas fa-bookmark"></i>
+                                    </div>
+                                    <div>
+                                        <h4>${book.title}</h4>
+                                        <p style="color: var(--gray); font-size: 0.9rem;">
+                                            Page ${(index + 1) * 50} • Saved ${index + 1} days ago
+                                        </p>
+                                        <p style="margin-top: 5px; font-size: 0.9rem; color: var(--primary);">
+                                            "${book.title.substring(0, 50)}..."
+                                        </p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-primary" style="padding: 8px 15px;">
+                                        <i class="fas fa-external-link-alt"></i> Go to Page
+                                    </button>
+                                    <button class="btn" style="padding: 8px 15px;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="margin-top: 40px; padding: 25px; background: rgba(255,179,77,0.1); border-radius: var(--radius);">
+                        <h3 style="color: #ffb74d; margin-bottom: 15px;">
+                            <i class="fas fa-lightbulb"></i> Bookmark Tips
+                        </h3>
+                        <ul style="color: var(--gray); line-height: 1.8; padding-left: 20px;">
+                            <li>Bookmark important pages for quick reference</li>
+                            <li>Add notes to bookmarks for better organization</li>
+                            <li>Use different colors for different types of bookmarks</li>
+                            <li>Sync bookmarks across all your devices</li>
+                        </ul>
+                        <button class="btn" style="background: #ffb74d; color: white; margin-top: 20px;">
+                            <i class="fas fa-cog"></i> Manage Bookmark Settings
+                        </button>
+                    </div>
+                `;
+            }
+
+            showScreen(screenId) {
+                // Hide all screens
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                
+                // Remove active class from all buttons
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Show selected screen
+                const screenElement = document.getElementById(`screen-${screenId}`);
+                if (screenElement) {
+                    screenElement.classList.add('active');
+                }
+                
+                // Activate corresponding button
+                const button = document.getElementById(`btn-${screenId}`);
+                if (button) {
+                    button.classList.add('active');
+                }
+                
+                // Update current screen
+                this.currentScreen = screenId;
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+
+            showBookDetail(bookId) {
+                const book = appConfig.books.find(b => b.id === bookId);
+                if (book) {
+                    alert(`Book Details:\n\nTitle: ${book.title}\nAuthor: ${book.author}\nCategory: ${book.category}\nPages: ${book.pages}\nRating: ${book.rating}/5.0`);
+                }
+            }
+
+            filterByCategory(category) {
+                alert(`Filtering by category: ${category}\n\nThis would show all books in the ${category} category.`);
+                this.showScreen('search');
+            }
+
+            performSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    alert(`Searching for: "${searchInput.value}"\n\nThis would perform a real search in a live application.`);
+                }
+            }
+
+            changeReaderTheme(theme) {
+                const readerContent = document.getElementById('readerContent');
+                if (readerContent) {
+                    readerContent.style.background = theme === 'dark' ? '#1a1a1a' : 
+                                                     theme === 'sepia' ? '#f5e9d9' : '#f8f9fa';
+                    readerContent.style.color = theme === 'dark' ? '#ffffff' : '#333333';
+                }
+            }
+
+            saveSettings() {
+                alert('Settings saved successfully!');
+            }
+
+            setupEventListeners() {
+                // Theme Toggle
+                const themeToggle = document.getElementById('themeToggle');
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', () => {
+                        this.darkMode = !this.darkMode;
+                        document.body.classList.toggle('dark-mode', this.darkMode);
+                        themeToggle.innerHTML = this.darkMode ? 
+                            '<i class="fas fa-sun"></i>' : 
+                            '<i class="fas fa-moon"></i>';
+                    });
+                }
+
+                // Font Size Slider
+                const fontSizeSlider = document.getElementById('fontSize');
+                const fontSizeValue = document.getElementById('fontSizeValue');
+                if (fontSizeSlider && fontSizeValue) {
+                    fontSizeSlider.addEventListener('input', (e) => {
+                        fontSizeValue.textContent = `${e.target.value}px`;
+                        const readerContent = document.getElementById('readerContent');
+                        if (readerContent) {
+                            readerContent.style.fontSize = `${e.target.value}px`;
+                        }
+                    });
+                }
+
+                // Search Input Enter Key
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.performSearch();
+                        }
+                    });
+                }
+            }
+        }
+
+        // Initialize the app when page loads
+        window.app = new eBookApp();
+    </script>
+</body>
+</html>
